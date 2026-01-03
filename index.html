@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Риналь - Мемный Портал</title>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'gift-open': 'giftOpen 3s ease-out forwards',
+            'lid-fly': 'lidFly 2.5s ease-out forwards',
+            'ribbon-dance': 'ribbonDance 3s ease-out forwards',
+            'confetti-fall': 'confettiFall 4s ease-out forwards',
+            'fuck-reveal': 'fuckReveal 1.5s ease-out 2s forwards',
+            'fuck-bounce': 'fuckBounce 2s infinite 3s'
+          },
+          keyframes: {
+            'giftOpen': {
+              '0%': { transform: 'scale(0.8)', opacity: '0' },
+              '20%': { transform: 'scale(1.1)', opacity: '1' },
+              '40%': { transform: 'scale(1)', opacity: '1' },
+              '100%': { transform: 'scale(1)', opacity: '1' }
+            },
+            'lidFly': {
+              '0%': { transform: 'translateY(0) rotate(0deg)', opacity: '1' },
+              '30%': { transform: 'translateY(-20px) rotate(5deg)', opacity: '1' },
+              '60%': { transform: 'translateY(-100px) rotate(20deg)', opacity: '0.8' },
+              '80%': { transform: 'translateY(-200px) rotate(45deg)', opacity: '0.4' },
+              '100%': { transform: 'translateY(-300px) rotate(90deg)', opacity: '0' }
+            },
+            'ribbonDance': {
+              '0%': { transform: 'scaleY(1)', opacity: '1' },
+              '40%': { transform: 'scaleY(1.2)', opacity: '1' },
+              '70%': { transform: 'scaleY(0.5)', opacity: '0.5' },
+              '100%': { transform: 'scaleY(0)', opacity: '0' }
+            },
+            'confettiFall': {
+              '0%': { transform: 'translateY(-100px) translateX(0)', opacity: '0' },
+              '10%': { transform: 'translateY(0) translateX(0)', opacity: '1' },
+              '50%': { transform: 'translateY(100px) translateX(20px)', opacity: '0.8' },
+              '100%': { transform: 'translateY(200px) translateX(50px)', opacity: '0' }
+            },
+            'fuckReveal': {
+              '0%': { transform: 'scale(0) rotate(-180deg)', opacity: '0' },
+              '50%': { transform: 'scale(1.2) rotate(0deg)', opacity: '1' },
+              '75%': { transform: 'scale(0.9) rotate(0deg)', opacity: '1' },
+              '100%': { transform: 'scale(1) rotate(0deg)', opacity: '1' }
+            },
+            'fuckBounce': {
+              '0%, 100%': { transform: 'translateY(0) scale(1)' },
+              '25%': { transform: 'translateY(-15px) scale(1.05)' },
+              '50%': { transform: 'translateY(0) scale(0.95)' },
+              '75%': { transform: 'translateY(-5px) scale(1)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .gift-container {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      margin: 0 auto;
+    }
+    
+    .gift-base {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #2196f3, #21cbf3);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      transform-style: preserve-3d;
+      animation: giftOpen 3s ease-out forwards;
+      opacity: 0;
+    }
+    
+    .gift-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 40%;
+      background: linear-gradient(135deg, #21cbf3, #81d4fa);
+      border-radius: 20px 20px 0 0;
+      border-bottom: 8px solid #0d8bd9;
+      transform-origin: center top;
+      animation: lidFly 2.5s ease-out forwards;
+    }
+    
+    .gift-bottom {
+      position: absolute;
+      top: 40%;
+      left: 0;
+      width: 100%;
+      height: 60%;
+      background: linear-gradient(135deg, #0d8bd9, #2196f3);
+      border-radius: 0 0 20px 20px;
+      border-top: 8px solid #0a7bbc;
+    }
+    
+    .ribbon-vertical {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 80%;
+      background: linear-gradient(to right, #ffd700, #ffed4e, #ffd700);
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+      animation: ribbonDance 3s ease-out forwards;
+    }
+    
+    .ribbon-horizontal {
+      position: absolute;
+      top: 50%;
+      left: 10%;
+      width: 80%;
+      height: 12px;
+      background: linear-gradient(to right, #ffd700, #ffed4e, #ffd700);
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+      animation: ribbonDance 3s ease-out forwards;
+      animation-delay: 0.2s;
+    }
+    
+    .ribbon-knot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      background: #ffd700;
+      border-radius: 50%;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+      animation: ribbonDance 3s ease-out forwards;
+      animation-delay: 0.4s;
+    }
+    
+    .ribbon-loop {
+      position: absolute;
+      width: 20px;
+      height: 30px;
+      background: #ffd700;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+    
+    .ribbon-loop-1 {
+      top: 40%;
+      left: 40%;
+      transform: rotate(45deg);
+      animation: ribbonDance 3s ease-out forwards;
+      animation-delay: 0.6s;
+    }
+    
+    .ribbon-loop-2 {
+      top: 40%;
+      right: 40%;
+      transform: rotate(-45deg);
+      animation: ribbonDance 3s ease-out forwards;
+      animation-delay: 0.8s;
+    }
+    
+    .confetti {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      opacity: 0;
+    }
+    
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 10px 2px white;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-900 via-purple-900 to-black text-white overflow-x-hidden">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    function App() {
+      const [showGift, setShowGift] = useState(false);
+      const [showFuck, setShowFuck] = useState(false);
+      const [confetti, setConfetti] = useState([]);
+      const [sparkles, setSparkles] = useState([]);
+
+      const handleGiftClick = () => {
+        setShowGift(true);
+        
+        // Create confetti
+        const newConfetti = [];
+        for (let i = 0; i < 80; i++) {
+          newConfetti.push({
+            id: i,
+            x: 40 + Math.random() * 20,
+            y: 30 + Math.random() * 40,
+            color: ['#2196f3', '#21cbf3', '#ffd700', '#ffed4e', '#0d8bd9'][Math.floor(Math.random() * 5)],
+            size: Math.random() * 8 + 6,
+            duration: Math.random() * 2 + 1,
+            delay: Math.random() * 1
+          });
+        }
+        setConfetti(newConfetti);
+        
+        // Create sparkles
+        const newSparkles = [];
+        for (let i = 0; i < 30; i++) {
+          newSparkles.push({
+            id: i,
+            x: 35 + Math.random() * 30,
+            y: 25 + Math.random() * 50,
+            size: Math.random() * 4 + 2,
+            delay: Math.random() * 1.5 + 0.5
+          });
+        }
+        setSparkles(newSparkles);
+        
+        // Show fuck emoji after delay
+        setTimeout(() => {
+          setShowFuck(true);
+        }, 2500);
+      };
+
+      return (
+        <div className="min-h-screen">
+          {/* Header */}
+          <header className="text-center py-12 px-4 bg-gradient-to-r from-blue-700 to-blue-900 shadow-2xl">
+            <div className="max-w-4xl mx-auto">
+              <h1 className="text-6xl md:text-8xl font-black mb-6 animate-bounce">
+                🦁 РИНАЛЬ 🦁
+              </h1>
+              <p className="text-2xl md:text-3xl font-semibold tracking-wider">
+                ОФИЦИАЛЬНЫЙ МЕМНЫЙ ПОРТАЛ
+              </p>
+            </div>
+          </header>
+
+          <main className="max-w-4xl mx-auto px-4 py-12">
+            {/* Meme sections */}
+            <section className="mb-16">
+              <div className="bg-blue-900/30 backdrop-blur-sm rounded-2xl border-4 border-blue-700 p-8 mb-8 animate-pulse">
+                <h2 className="text-4xl font-bold mb-6 text-cyan-400 flex items-center justify-center">
+                  🦁 ПОЧЕМУ РИНАЛЬ - ЛЕВ?
+                </h2>
+                <div className="space-y-4 text-xl">
+                  <p className="bg-black/30 p-4 rounded-lg">✓ Рычит на каждую мелочь</p>
+                  <p className="bg-black/30 p-4 rounded-lg">✓ Спит 18 часов в сутки</p>
+                  <p className="bg-black/30 p-4 rounded-lg">✓ Охотится только за халявой</p>
+                  <p className="bg-black/30 p-4 rounded-lg">✓ Главный в прайде (в своей комнате)</p>
+                  <p className="bg-black/30 p-4 rounded-lg">✓ Его грива (волосы) - легенда</p>
+                </div>
+              </div>
+
+              <div className="bg-purple-900/30 backdrop-blur-sm rounded-2xl border-4 border-purple-700 p-8 mb-8">
+                <h2 className="text-4xl font-bold mb-6 text-indigo-400">
+                  ФАКТЫ О РИНАЛЕ
+                </h2>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="bg-gradient-to-r from-blue-800 to-blue-900 p-6 rounded-xl">
+                    <h3 className="text-2xl font-bold mb-3">💪 СИЛА</h3>
+                    <p className="text-lg">Рык: 120 дБ<br />Вес: 90 кг мышц (и немного жира)</p>
+                  </div>
+                  <div className="bg-gradient-to-r from-cyan-800 to-cyan-900 p-6 rounded-xl">
+                    <h3 className="text-2xl font-bold mb-3">👑 СТАТУС</h3>
+                    <p className="text-lg">Король дивана<br />Правитель холодильника</p>
+                  </div>
+                  <div className="bg-gradient-to-r from-indigo-800 to-indigo-900 p-6 rounded-xl">
+                    <h3 className="text-2xl font-bold mb-3">🎯 ЦЕЛИ</h3>
+                    <p className="text-lg">Цель №1: доспать<br />Цель №2: найти пульт</p>
+                  </div>
+                  <div className="bg-gradient-to-r from-teal-800 to-teal-900 p-6 rounded-xl">
+                    <h3 className="text-2xl font-bold mb-3">🦁 ОСОБЕННОСТИ</h3>
+                    <p className="text-lg">Грива: легендарная<br />Когти: только на гитаре</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-black/50 backdrop-blur-sm rounded-2xl border-4 border-cyan-600 p-8 text-center">
+                <h2 className="text-5xl font-bold mb-6 text-blue-400 animate-pulse">
+                  РИНАЛЬ - ЭТО ЦЕЛЫЙ ПРАЙД!
+                </h2>
+                <div className="text-7xl mb-8">🦁🦁🦁</div>
+                <p className="text-2xl italic">
+                  "Когда Риналь входит в комнату, все звери замолкают"
+                </p>
+                <div className="text-6xl mt-6 animate-bounce">👑👑👑</div>
+              </div>
+            </section>
+
+            {/* The twist */}
+            <section className="text-center py-12">
+              <div className="bg-gradient-to-r from-green-700 to-emerald-800 rounded-3xl p-8 mb-8 border-4 border-green-500 shadow-2xl">
+                <h2 className="text-4xl md:text-5xl font-bold mb-6 text-yellow-300">
+                  А ТЕПЕРЬ ШУТОЧКА!
+                </h2>
+                <p className="text-2xl md:text-3xl leading-relaxed max-w-3xl mx-auto">
+                  ВСЁ ВЫШЕСКАЗАННОЕ - ЧИСТЕЙШАЯ ШУТКА! 😄<br />
+                  Риналь - легендарный чувак, друг и просто крутой парень!<br />
+                  Мы всех очень любим и ценим! ❤️
+                </p>
+                <div className="text-8xl mt-8 animate-bounce">❤️‍🔥❤️‍🔥❤️‍🔥</div>
+              </div>
+
+              {/* Gift animation container */}
+              <div className="relative min-h-[400px] flex flex-col items-center justify-center">
+                {!showGift ? (
+                  <button
+                    onClick={handleGiftClick}
+                    className="group relative px-12 py-6 bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 hover:from-yellow-600 hover:via-orange-600 hover:to-red-600 text-black font-black text-3xl rounded-2xl shadow-2xl transform transition-all duration-300 hover:scale-105 hover:shadow-3xl border-4 border-yellow-400"
+                  >
+                    <span>ПОЛУЧИТЬ ПОДАРОК 🎁</span>
+                    <div className="absolute inset-0 rounded-2xl bg-white opacity-20 animate-pulse"></div>
+                  </button>
+                ) : (
+                  <div className="relative">
+                    {/* Confetti */}
+                    {confetti.map((c) => (
+                      <div
+                        key={c.id}
+                        className="confetti"
+                        style={{
+                          left: `${c.x}%`,
+                          top: `${c.y}%`,
+                          backgroundColor: c.color,
+                          width: `${c.size}px`,
+                          height: `${c.size}px`,
+                          animation: `confettiFall 4s ease-out forwards`,
+                          animationDelay: `${c.delay}s`
+                        }}
+                      />
+                    ))}
+                    
+                    {/* Sparkles */}
+                    {sparkles.map((s) => (
+                      <div
+                        key={s.id}
+                        className="sparkle"
+                        style={{
+                          left: `${s.x}%`,
+                          top: `${s.y}%`,
+                          width: `${s.size}px`,
+                          height: `${s.size}px`,
+                          animation: `confettiFall 3s ease-out forwards`,
+                          animationDelay: `${s.delay}s`
+                        }}
+                      />
+                    ))}
+                    
+                    {/* Gift box */}
+                    <div className="gift-container">
+                      <div className="gift-base">
+                        <div className="gift-top"></div>
+                        <div className="gift-bottom"></div>
+                        <div className="ribbon-vertical"></div>
+                        <div className="ribbon-horizontal"></div>
+                        <div className="ribbon-knot"></div>
+                        <div className="ribbon-loop ribbon-loop-1"></div>
+                        <div className="ribbon-loop ribbon-loop-2"></div>
+                      </div>
+                    </div>
+                    
+                    {/* Fuck emoji */}
+                    {showFuck && (
+                      <div 
+                        className="text-9xl absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10"
+                        style={{ animation: 'fuckReveal 1.5s ease-out forwards, fuckBounce 2s infinite' }}
+                      >
+                        🖕
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Easter egg */}
+              <div className="mt-12 text-gray-400 text-sm">
+                P.S. Этот сайт создан с любовью и юмором для легендарного Риналя 🫶
+              </div>
+            </section>
+          </main>
+
+          {/* Footer */}
+          <footer className="text-center py-8 bg-black/30 border-t border-white/20">
+            <p className="text-lg">© 2026 Мемный портал | Made with ❤️ for Риналь</p>
+            <div className="flex justify-center space-x-4 mt-4">
+              <span className="text-3xl">🦁</span>
+              <span className="text-3xl">👑</span>
+              <span className="text-3xl">💪</span>
+              <span className="text-3xl">😎</span>
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
+
